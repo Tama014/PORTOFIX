@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTOFOLIO - About Me</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00d4aa;
+            --secondary-color: #7b68ee;
+            --accent-color: #ff6b35;
+            --text-light: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.8);
+            --text-dark: #333333;
+            --bg-light: #f5efea;
+            --bg-dark: #252525;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-glow: rgba(0, 212, 170, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #667eea, #764ba2, #667eea, #764ba2);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Enhanced Navbar */
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: var(--glass-bg) !important;
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.9) !important;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-family: "Special Gothic Condensed One", sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile-image-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .profile-image {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 4px solid transparent;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color)) padding-box,
+                        linear-gradient(45deg, var(--primary-color), var(--secondary-color)) border-box;
+            transition: all 0.5s ease;
+            filter: brightness(1.1) contrast(1.1);
+            box-shadow: 0 20px 40px var(--shadow-glow);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 0 30px 60px var(--shadow-glow);
+        }
+
+        .profile-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--shadow-glow) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        /* Info Cards */
+        .info-section {
+            padding: 2rem 0;
+        }
+
+        .info-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .info-card:hover::before {
+            left: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border-color: var(--primary-color);
+        }
+
+        .info-card-left {
+            background: linear-gradient(135deg, rgba(245, 239, 234, 0.95), rgba(245, 239, 234, 0.8));
+            color: var(--text-dark);
+        }
+
+        .info-card-right {
+            background: linear-gradient(135deg, rgba(37, 37, 37, 0.95), rgba(37, 37, 37, 0.8));
+            color: var(--text-light);
+            margin-left: auto;
+        }
+
+        .info-card-center {
+            background: linear-gradient(135deg, rgba(245, 239, 234, 0.95), rgba(245, 239, 234, 0.8));
+            color: var(--text-dark);
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .card-content.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .card-logo {
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-text {
+            flex: 1;
+        }
+
+        .card-text h3 {
+            font-family: "DM Serif Text", serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-text p {
+            font-family: "DM Serif Text", serif;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Social Section */
+        .social-section {
+            background: linear-gradient(135deg, rgba(37, 37, 37, 0.9), rgba(37, 37, 37, 0.7));
+            padding: 4rem 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .social-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=1200&h=600&fit=crop&crop=center');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .social-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-title {
+            font-family: "DM Serif Text", serif;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .social-link:hover::before {
+            opacity: 1;
+        }
+
+        .social-link img {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+            filter: brightness(1.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-10px) scale(1.1);
+            box-shadow: 0 20px 40px rgba(0, 212, 170, 0.3);
+            border-color: var(--primary-color);
+        }
+
+        .social-link:hover img {
+            transform: scale(1.1);
+            filter: brightness(1.5) contrast(1.2);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-image {
+                width: 250px;
+                height: 250px;
+            }
+
+            .profile-glow {
+                width: 300px;
+                height: 300px;
+            }
+
+            .card-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .card-content.reverse {
+                flex-direction: column;
+            }
+
+            .card-logo {
+                width: 80px;
+                height: 80px;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+            }
+
+            .social-link {
+                width: 80px;
+                height: 80px;
+                margin: 0.5rem;
+            }
+
+            .social-link img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .social-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading animation */
+        .loading {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="animated-bg"></div>
+
+    <!-- Enhanced Navbar -->
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Portofolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="Home.html">
+                            <i class="fas fa-home"></i> Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="Me.html">
+                            <i class="fas fa-user"></i> Me
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="carrier.html">
+                            <i class="fas fa-briefcase"></i> Carrier
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-code"></i> Project
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://new-sapthara.vercel.app/index.html?fbclid=PAZXh0bgNhZW0CMTEAAad7jaoP37f0IiaMGDJ3-z3DI6biKl6TnU_toOUiekt5LajTs9Euz3gSjAiqtw_aem_DezpTvB5PMBcZN4SasJVyQ">
+                                <i class="fas fa-external-link-alt"></i> Sapthara
+                            </a></li>
+                            <li><a class="dropdown-item" href="Home.html">
+                                <i class="fas fa-globe"></i> My Own Website
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="profile-image-container">
+                    <div class="profile-glow"></div>
+                    <img src="PHOTO WEB.webp" 
+                         class="profile-image loading" 
+                         alt="Tama Profile"
+                         onerror="this.src='https://via.placeholder.com/400x400/00d4aa/ffffff?text=TAMA'"/>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="info-section">
+            <div class="container">
+                <!-- University Info -->
+                <div class="info-card info-card-left animate-on-scroll">
+                    <div class="card-content">
+                        <a href="https://www.instagram.com/undiksha.bali/" target="_blank">
+                            <img src="logo-undiksha HD.webp" 
+                                 class="card-logo" 
+                                 alt="Undiksha Logo"
+                                 onerror="this.src='https://via.placeholder.com/100x100/00d4aa/ffffff?text=UNDIKSHA'"/>
+                        </a>
+                        <div class="card-text">
+                            <h3>University Student</h3>
+                            <p>I am a student from Undiksha</p>
+                            <p>Faculty of Law and Social Sciences</p>
+                            <p><i class="fas fa-map-marker-alt"></i> Bali, Indonesia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Major Info -->
+                <div class="info-card info-card-right animate-on-scroll">
+                    <div class="card-content reverse">
+                        <a href="https://www.instagram.com/fhis.undiksha/" target="_blank">
+                            <img src="LOGO CIPIK.webp" 
+                                 class="card-logo" 
+                                 alt="Civic Education Logo"
+                                 onerror="this.src='https://via.placeholder.com/100x100/7b68ee/ffffff?text=CIPIK'"/>
+                        </a>
+                        <div class="card-text">
+                            <h3>Academic Focus</h3>
+                            <p>I am part of Civic Education</p>
+                            <p>Undiksha 2023</p>
+                            <p><i class="fas fa-graduation-cap"></i> Current Student</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- High School Info -->
+                <div class="info-card info-card-center animate-on-scroll">
+                    <div class="card-content">
+                        <a href="https://www.instagram.com/smadaraofficial/" target="_blank">
+                            <img src="Logo_SMAN_2_Semarapura.webp" 
+                                 class="card-logo" 
+                                 alt="SMA Negeri 2 Semarapura Logo"
+                                 onerror="this.src='https://via.placeholder.com/100x100/ff6b35/ffffff?text=SMA'"/>
+                        </a>
+                        <div class="card-text">
+                            <h3>Educational Background</h3>
+                            <p>Graduate From</p>
+                            <p>SMA NEGERI 2 SEMARAPURA</p>
+                            <p><i class="fas fa-award"></i> Alumni</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Section -->
+        <section class="social-section">
+            <div class="social-bg"></div>
+            <div class="container">
+                <div class="social-content">
+                    <h2 class="social-title">Connect With Me</h2>
+                    <div class="social-links-container">
+                        <a href="https://www.instagram.com/4_t4ma/" target="_blank" class="social-link animate-on-scroll">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Instagram_icon.png/100px-Instagram_icon.png" 
+                                 alt="Instagram"
+                                 onerror="this.src='https://via.placeholder.com/60x60/E4405F/ffffff?text=IG'"/>
+                        </a>
+                        
+                        <!-- Additional social links -->
+                        <a href="#" class="social-link animate-on-scroll">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/LinkedIn_logo_initials.png/100px-LinkedIn_logo_initials.png" 
+                                 alt="LinkedIn"
+                                 onerror="this.src='https://via.placeholder.com/60x60/0077B5/ffffff?text=IN'"/>
+                        </a>
+                        
+                        <a href="#" class="social-link animate-on-scroll">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Octicons-mark-github.svg/100px-Octicons-mark-github.svg.png" 
+                                 alt="GitHub"
+                                 onerror="this.src='https://via.placeholder.com/60x60/333333/ffffff?text=GH'"/>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    
+    <script>
+        // Content management system for Me page
+        const mePageContent = {
+            profile: {
+                name: "Tama",
+                image: "PHOTO WEB.webp",
+                fallbackImage: "https://via.placeholder.com/400x400/00d4aa/ffffff?text=TAMA"
+            },
+            education: {
+                university: {
+                    name: "Undiksha",
+                    fullName: "Universitas Pendidikan Ganesha",
+                    faculty: "Faculty of Law and Social Sciences",
+                    logo: "logo-undiksha HD.webp",
+                    link: "https://www.instagram.com/undiksha.bali/",
+                    location: "Bali, Indonesia"
+                },
+                major: {
+                    name: "Civic Education",
+                    year: "2023",
+                    logo: "LOGO CIPIK.webp",
+                    link: "https://www.instagram.com/fhis.undiksha/"
+                },
+                highSchool: {
+                    name: "SMA NEGERI 2 SEMARAPURA",
+                    logo: "Logo_SMAN_2_Semarapura.webp",
+                    link: "https://www.instagram.com/smadaraofficial/"
+                }
+            },
+            socialLinks: {
+                instagram: "https://www.instagram.com/4_t4ma/",
+                linkedin: "#",
+                github: "#"
+            }
+        };
+
+        // Update content function
+        function updateMePageContent() {
+            // Update profile image
+            const profileImg = document.querySelector('.profile-image');
+            profileImg.src = mePageContent.profile.image;
+            profileImg.alt = `${mePageContent.profile.name} Profile`;
+            
+            // Add error handling
+            profileImg.onerror = function() {
+                this.src = mePageContent.profile.fallbackImage;
+                this.onerror = null;
+            };
+
+            // Update social links
+            const socialLinks = document.querySelectorAll('.social-link');
+            if (socialLinks[0]) socialLinks[0].href = mePageContent.socialLinks.instagram;
+            if (socialLinks[1]) socialLinks[1].href = mePageContent.socialLinks.linkedin;
+            if (socialLinks[2]) socialLinks[2].href = mePageContent.socialLinks.github;
+        }
+
+        // Scroll animations
+        function handleScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedElements.forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Navbar scroll effect
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateMePageContent();
+            handleScrollAnimations();
+            
+            // Add scroll event listener
+            window.addEventListener('scroll', handleNavbarScroll);
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add loading animation
+            setTimeout(() => {
+                document.querySelectorAll('.loading').forEach(el => {
+                    el.style.opacity = '1';
+                });
+            }, 100);
+        });
+
+        // Function to easily update Me page content
+        window.updateMePage = function(newContent) {
+            Object.assign(mePageContent, newContent);
+            updateMePageContent();
+        };
+
+        // Example usage:
+        // updateMePage({
+        //     profile: {
+        //         name: "New Name",
+        //         image: "new-image-url.jpg"
+        //     },
+        //     education: {
+        //         university: {
+        //             name: "New University"
+        //         }
+        //     }
+        // });
+    </script>
+</body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTOFOLIO - Career & Achievements</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00d4aa;
+            --secondary-color: #7b68ee;
+            --accent-color: #ff6b35;
+            --gold-color: #ffd700;
+            --silver-color: #c0c0c0;
+            --bronze-color: #cd7f32;
+            --green-color: #28a745;
+            --text-light: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.8);
+            --text-dark: #333333;
+            --bg-light: #f5efea;
+            --bg-dark: #252525;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--bg-dark);
+            min-height: 100vh;
+            font-family: 'Ubuntu', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .navbar {
+            backdrop-filter: blur(20px);
+            background: var(--glass-bg) !important;
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95) !important;
+            padding: 0.5rem 0;
+        }
+
+        .navbar-brand {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            filter: brightness(1.2);
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(123, 104, 238, 0.5)), 
+                        url('https://images.unsplash.com/photo-1567427018141-0584cfcbf1b8?w=1600&h=800&fit=crop&crop=center');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 212, 170, 0.1), transparent);
+            animation: heroShimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes heroShimmer {
+            0% { transform: translateX(-100%); }
+            50% { transform: translateX(100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            color: var(--text-light);
+            text-shadow: 0 0 30px rgba(0, 212, 170, 0.5);
+            margin-bottom: 2rem;
+            animation: heroTitleAnimation 1s ease-out;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        @keyframes heroTitleAnimation {
+            0% { opacity: 0; transform: translateY(50px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            animation: slideInUp 1s ease-out 0.3s both;
+        }
+
+        .achievement-section {
+            padding: 4rem 0;
+        }
+
+        .achievement-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .achievement-category {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .achievement-category.silver {
+            background: linear-gradient(45deg, var(--silver-color), #e8e8e8);
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(192, 192, 192, 0.3);
+        }
+
+        .achievement-category.bronze {
+            background: linear-gradient(45deg, var(--bronze-color), #e8a857);
+            color: var(--text-light);
+            box-shadow: 0 10px 30px rgba(205, 127, 50, 0.3);
+        }
+
+        .achievement-category.gold {
+            background: linear-gradient(45deg, var(--gold-color), #ffed4e);
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .achievement-category.green {
+            background: linear-gradient(45deg, var(--green-color), #20c997);
+            color: var(--text-light);
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+        }
+
+        .achievement-title {
+            font-family: "Ubuntu", sans-serif;
+            font-size: 2rem;
+            color: var(--text-light);
+            font-weight: 500;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .custom-carousel {
+            margin: 2rem auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+        }
+
+        .carousel-item img {
+            height: 500px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .carousel-caption {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.6));
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            bottom: 2rem;
+        }
+
+        .carousel-caption h5 {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .carousel-control-prev, .carousel-control-next {
+            width: 60px;
+            height: 60px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--glass-bg);
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            opacity: 0.8;
+        }
+
+        .carousel-control-prev { left: 2rem; }
+        .carousel-control-next { right: 2rem; }
+
+        .carousel-control-prev:hover, .carousel-control-next:hover {
+            background: var(--primary-color);
+            transform: translateY(-50%) scale(1.1);
+            opacity: 1;
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .achievement-icon.silver { color: var(--silver-color); text-shadow: 0 0 20px var(--silver-color); }
+        .achievement-icon.bronze { color: var(--bronze-color); text-shadow: 0 0 20px var(--bronze-color); }
+        .achievement-icon.gold { color: var(--gold-color); text-shadow: 0 0 20px var(--gold-color); }
+        .achievement-icon.green { color: var(--green-color); text-shadow: 0 0 20px var(--green-color); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .bg-dark-section {
+            background: linear-gradient(135deg, var(--bg-dark), #1a1a1a);
+        }
+
+        .bg-light-section {
+            background: linear-gradient(135deg, var(--bg-light), #ffffff);
+            color: var(--text-dark);
+        }
+
+        .bg-light-section .achievement-title {
+            color: var(--text-dark);
+        }
+
+        .stats-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            margin: 3rem auto;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            max-width: 1200px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .stat-number {
+            font-family: "Bebas Neue", sans-serif;
+            font-size: 4rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 1rem;
+            animation: countUp 2s ease-out;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-section { height: 50vh; }
+            .achievement-category { font-size: 1.5rem; padding: 0.8rem 1.5rem; }
+            .achievement-title { font-size: 1.5rem; }
+            .carousel-item img { height: 300px; }
+            .carousel-caption { padding: 1rem; bottom: 1rem; }
+            .carousel-caption h5 { font-size: 1.5rem; }
+            .carousel-control-prev, .carousel-control-next { width: 40px; height: 40px; }
+            .carousel-control-prev { left: 0.5rem; }
+            .carousel-control-next { right: 0.5rem; }
+            .stat-number { font-size: 2.5rem; }
+            .stats-section { padding: 2rem 1rem; }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg" id="navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Portofolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="Home.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Me.html"><i class="fas fa-user"></i> Me</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="carrier.html"><i class="fas fa-trophy"></i> Carrier</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"><i class="fas fa-code"></i> Project</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="https://new-sapthara.vercel.app/index.html?fbclid=PAZXh0bgNhZW0CMTEAAad7jaoP37f0IiaMGDJ3-z3DI6biKl6TnU_toOUiekt5LajTs9Euz3gSjAiqtw_aem_DezpTvB5PMBcZN4SasJVyQ"><i class="fas fa-external-link-alt"></i> Sapthara</a></li>
+                            <li><a class="dropdown-item" href="Home.html"><i class="fas fa-globe"></i> My Own Website</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">My Career</h1>
+            <p class="hero-subtitle">Achievements & Milestones</p>
+        </div>
+    </section>
+
+    <section class="container stats-section animate-on-scroll">
+        <div class="row">
+            <div class="col-6 col-md-3 stat-item"><span class="stat-number">4</span><span class="stat-label">Major Awards</span></div>
+            <div class="col-6 col-md-3 stat-item"><span class="stat-number">1</span><span class="stat-label">International</span></div>
+            <div class="col-6 col-md-3 stat-item"><span class="stat-number">2</span><span class="stat-label">National</span></div>
+            <div class="col-6 col-md-3 stat-item"><span class="stat-number">1</span><span class="stat-label">Special Recognition</span></div>
+        </div>
+    </section>
+
+    <section class="achievement-section bg-dark-section animate-on-scroll">
+        <div class="container">
+            <div class="achievement-header">
+                <i class="fas fa-medal achievement-icon silver"></i>
+                <div class="achievement-category silver">International Achievement</div>
+                <h2 class="achievement-title">Silver Medal International Essay Competition</h2>
+            </div>
+            <div id="carousel1" class="carousel slide custom-carousel" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carousel1" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carousel1" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carousel1" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="ASF-1.webp" class="d-block w-100" alt="ASF" onerror="this.src='https://via.placeholder.com/1200x500/c0c0c0/000000?text=Agriculture+Science+Festival'">
+                        <div class="carousel-caption d-none d-md-block"><h5>Agriculture Science Festival</h5><p>Faculty of Agriculture Warmadewa University</p></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="ASF-2.webp" class="d-block w-100" alt="Award" onerror="this.src='https://via.placeholder.com/1200x500/c0c0c0/000000?text=Award+Ceremony'">
+                        <div class="carousel-caption d-none d-md-block"><h5>Award Ceremony</h5><p>Silver Medal for outstanding essay</p></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="ASF-3.webp" class="d-block w-100" alt="Event" onerror="this.src='https://via.placeholder.com/1200x500/c0c0c0/000000?text=Competition+Event'">
+                        <div class="carousel-caption d-none d-md-block"><h5>Competition Event</h5><p>International participants gathering</p></div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel1" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel1" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievement-section bg-light-section animate-on-scroll">
+        <div class="container">
+            <div class="achievement-header">
+                <i class="fas fa-trophy achievement-icon bronze"></i>
+                <div class="achievement-category bronze">Another Achievement</div>
+                <h2 class="achievement-title">3rd Place National Essay Competition</h2>
+            </div>
+            <div id="carousel2" class="carousel slide custom-carousel" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carousel2" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carousel2" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carousel2" data-bs-slide-to="2"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="CLC-1.webp" class="d-block w-100" alt="CLC" onerror="this.src='https://via.placeholder.com/1200x500/cd7f32/ffffff?text=Civic+Law+Competition'">
+                        <div class="carousel-caption d-none d-md-block"><h5>Civic Law Competition</h5><p>Faculty of Law and Social Science</p></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="CLC-2.webp" class="d-block w-100" alt="National" onerror="this.src='https://via.placeholder.com/1200x500/cd7f32/ffffff?text=National+Competition'">
+                        <div class="carousel-caption d-none d-md-block"><h5>National Competition</h5><p>Competing at highest level</p></div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="CLC-3.webp" class="d-block w-100" alt="Bronze" onerror="this.src='https://via.placeholder.com/1200x500/cd7f32/ffffff?text=Bronze+Achievement'">
+                        <div class="carousel-caption d-none d-md-block"><h5>Bronze Medal</h5><p>Third place recognition</p></div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel2" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel2" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievement-section bg-dark-section animate-on-scroll">
+        <div class="container">
+            <div class="achievement-header">
+                <i class="fas fa-crown achievement-icon gold"></i>
+                <div class="achievement-category gold">Honorable Mention</div>
+                <h2 class="achievement-title">King of Civic Law 2024</h2>
+            </div>
+            <div id="carousel3" class="carousel slide carousel-fade custom-carousel" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="3000">
+                        <img src="KING-1.webp" class="d-block w-100" alt="King" onerror="this.src='https://via.placeholder.com/1200x500/ffd700/000000?text=King+of+Civic+Law+2024'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="KING-2.webp" class="d-block w-100" alt="Recognition" onerror="this.src='https://via.placeholder.com/1200x500/ffd700/000000?text=Award+Recognition'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="KING-3.webp" class="d-block w-100" alt="Excellence" onerror="this.src='https://via.placeholder.com/1200x500/ffd700/000000?text=Competition+Excellence'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="KING-4.webp" class="d-block w-100" alt="Celebration" onerror="this.src='https://via.placeholder.com/1200x500/ffd700/000000?text=Achievement+Celebration'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="KING-5.webp" class="d-block w-100" alt="Academic" onerror="this.src='https://via.placeholder.com/1200x500/ffd700/000000?text=Academic+Excellence'">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel3" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel3" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievement-section bg-light-section animate-on-scroll">
+        <div class="container">
+            <div class="achievement-header">
+                <i class="fas fa-project-diagram achievement-icon green"></i>
+                <div class="achievement-category green">Another Achievement</div>
+                <h2 class="achievement-title">Sapthara</h2>
+            </div>
+            <div id="carousel4" class="carousel slide custom-carousel" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-interval="3000">
+                        <img src="SP-1.webp" class="d-block w-100" alt="Sapthara" onerror="this.src='https://via.placeholder.com/1200x500/28a745/ffffff?text=Sapthara+Project'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="SP-2.webp" class="d-block w-100" alt="Team" onerror="this.src='https://via.placeholder.com/1200x500/28a745/ffffff?text=Team+Work'">
+                    </div>
+                    <div class="carousel-item" data-bs-interval="3000">
+                        <img src="SP-3.webp" class="d-block w-100" alt="Project" onerror="this.src='https://via.placeholder.com/1200x500/28a745/ffffff?text=Project+Success'">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carousel4" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carousel4" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    
+    <script>
+        const carrierContent = {
+            stats: { awards: 4, international: 1, national: 2, special: 1 },
+            achievements: [
+                { 
+                    title: "Silver Medal International Essay Competition", 
+                    type: "silver", 
+                    category: "International Achievement",
+                    description: "Agriculture Science Festival - Faculty of Agriculture Warmadewa University"
+                },
+                { 
+                    title: "3rd Place National Essay Competition", 
+                    type: "bronze", 
+                    category: "Another Achievement",
+                    description: "Civic Law Competition - Faculty of Law and Social Science"
+                },
+                { 
+                    title: "King of Civic Law 2024", 
+                    type: "gold", 
+                    category: "Honorable Mention",
+                    description: "Special recognition for outstanding performance in civic education"
+                },
+                { 
+                    title: "Sapthara", 
+                    type: "green", 
+                    category: "Another Achievement",
+                    description: "Project achievement and team collaboration"
+                }
+            ]
+        };
+
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        }
+
+        function handleScrollAnimations() {
+            const animatedElements = document.querySelectorAll('.animate-on-scroll');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        function updateCarrierContent() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            if (statNumbers[0]) statNumbers[0].textContent = carrierContent.stats.awards;
+            if (statNumbers[1]) statNumbers[1].textContent = carrierContent.stats.international;
+            if (statNumbers[2]) statNumbers[2].textContent = carrierContent.stats.national;
+            if (statNumbers[3]) statNumbers[3].textContent = carrierContent.stats.special;
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCarrierContent();
+            handleScrollAnimations();
+            window.addEventListener('scroll', handleNavbarScroll);
+        });
+
+        window.updateCarrier = function(newContent) {
+            Object.assign(carrierContent, newContent);
+            updateCarrierContent();
+        };
+    </script>
